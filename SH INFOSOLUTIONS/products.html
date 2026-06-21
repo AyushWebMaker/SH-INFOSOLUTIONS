@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SH INFOSOLUTIONS Products</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+
+<div class="logo">
+<img src="images/logo.png">
+<div>
+<h2>SH INFOSOLUTIONS</h2>
+<p>Computers • CCTV • Printers</p>
+</div>
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="#">Products</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+<div class="nav-buttons">
+<a href="cart.html" class="cart-btn">
+<i class="fas fa-shopping-cart"></i>
+<span id="cart-count">0</span>
+</a>
+</div>
+
+</nav>
+</header>
+
+<section class="products">
+
+<div class="section-title">
+<h2>Our Products</h2>
+<p>Browse our latest technology products</p>
+</div>
+
+<div class="search-box">
+<input type="text" placeholder="Search Products...">
+</div>
+
+<div class="product-grid">
+
+<!-- LAPTOP -->
+<div class="product-card">
+<img src="images/dell-laptop.jpg">
+<h3>Dell Inspiron Laptop</h3>
+<p>i5 • 16GB RAM • 512GB SSD</p>
+
+<p class="price">Check The Latest Price</p>
+
+<button onclick="addToCart('Dell Laptop', 50000, 'images/dell-laptop.jpg')">
+Add to Cart
+</button>
+</div>
+
+<!-- HP -->
+<div class="product-card">
+<img src="images/hp-laptop.jpg">
+<h3>HP Business Laptop</h3>
+<p>Fast performance</p>
+
+<p class="price">Check The Latest Price</p>
+
+<button onclick="addToCart('HP Laptop', 52000, 'images/hp-laptop.jpg')">
+Add to Cart
+</button>
+</div>
+
+<!-- CCTV -->
+<div class="product-card">
+<img src="images/hikvision-cctv.jpg">
+<h3>Hikvision CCTV Camera</h3>
+<p>1080P Security Camera</p>
+
+<p class="price">Check The Latest Price</p>
+
+<button onclick="addToCart('Hikvision CCTV', 8000, 'images/hikvision-cctv.jpg')">
+Add to Cart
+</button>
+</div>
+
+<!-- CP PLUS -->
+<div class="product-card">
+<img src="images/cpplus-camera.jpg">
+<h3>CP Plus CCTV Kit</h3>
+<p>4 Camera Setup</p>
+
+<p class="price">Check The Latest Price</p>
+
+<button onclick="addToCart('CP Plus CCTV Kit', 15000, 'images/cpplus-camera.jpg')">
+Add to Cart
+</button>
+</div>
+
+<!-- PRINTER -->
+<div class="product-card">
+<img src="images/hp-printer.jpg">
+<h3>HP Inkjet Printer</h3>
+<p>Home & Office Printing</p>
+
+<p class="price">Check The Latest Price</p>
+
+<button onclick="addToCart('HP Printer', 7000, 'images/hp-printer.jpg')">
+Add to Cart
+</button>
+</div>
+
+<!-- CANON -->
+<div class="product-card">
+<img src="images/canon-printer.jpg">
+<h3>Canon Printer</h3>
+<p>Fast Color Printing</p>
+
+<p class="price">Check The Latest Price</p>
+
+<button onclick="addToCart('Canon Printer', 7500, 'images/canon-printer.jpg')">
+Add to Cart
+</button>
+</div>
+
+<!-- KEYBOARD -->
+<div class="product-card">
+<img src="images/keyboard.jpg">
+<h3>Wireless Keyboard</h3>
+<p>Comfortable Typing</p>
+
+<p class="price">Check The Latest Price</p>
+
+<button onclick="addToCart('Wireless Keyboard', 1200, 'images/keyboard.jpg')">
+Add to Cart
+</button>
+</div>
+
+<!-- MOUSE -->
+<div class="product-card">
+<img src="images/mouse.jpg">
+<h3>Gaming Mouse</h3>
+<p>RGB Lighting</p>
+
+<p class="price">Check The Latest Price</p>
+
+<button onclick="addToCart('Gaming Mouse', 900, 'images/mouse.jpg')">
+Add to Cart
+</button>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="footer-content">
+<h2>SH INFOSOLUTIONS</h2>
+<p>Computers • Laptops • CCTV • Printers</p>
+<p>📞 9824003122</p>
+<p>📧 shinfosolutions1506@gmail.com</p>
+</div>
+</footer>
+
+<script src="cart.js"></script>
+
+</body>
+</html>

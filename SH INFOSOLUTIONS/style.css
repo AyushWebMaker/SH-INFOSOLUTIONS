@@ -1,0 +1,619 @@
+/* =========================
+   BASE SYSTEM
+========================= */
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+background: #070a12;
+color: #e5e7eb;
+overflow-x: hidden;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.top-bar {
+background: #0b1220;
+text-align: center;
+padding: 8px;
+font-size: 13px;
+color: #94a3b8;
+border-bottom: 1px solid #1f2937;
+}
+
+/* =========================
+   NAVBAR (GLASS PREMIUM)
+========================= */
+
+.navbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px 30px;
+
+background: rgba(10, 15, 30, 0.6);
+backdrop-filter: blur(14px);
+
+position: sticky;
+top: 0;
+z-index: 1000;
+
+border-bottom: 1px solid rgba(56,189,248,0.15);
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.logo img {
+width: 55px;
+height: 55px;
+border-radius: 12px;
+box-shadow: 0 0 18px rgba(56,189,248,0.25);
+}
+
+.logo h2 {
+color: #38bdf8;
+font-size: 18px;
+}
+
+.logo span {
+font-size: 12px;
+color: #94a3b8;
+}
+
+.navbar ul {
+display: flex;
+gap: 18px;
+list-style: none;
+}
+
+.navbar ul li a {
+color: #cbd5e1;
+text-decoration: none;
+font-size: 14px;
+transition: 0.3s;
+position: relative;
+}
+
+.navbar ul li a::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: -4px;
+width: 0%;
+height: 2px;
+background: #38bdf8;
+transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+color: #38bdf8;
+}
+
+.navbar ul li a:hover::after {
+width: 100%;
+}
+
+/* =========================
+   HERO (CLEAN GOD MODE)
+========================= */
+
+.hero {
+height: 85vh;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+
+background: radial-gradient(circle at top, #0f172a, #050712);
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: "";
+position: absolute;
+width: 600px;
+height: 600px;
+background: rgba(56,189,248,0.12);
+filter: blur(120px);
+top: -200px;
+left: -200px;
+animation: float 8s ease-in-out infinite;
+}
+
+.hero::after {
+content: "";
+position: absolute;
+width: 500px;
+height: 500px;
+background: rgba(99,102,241,0.10);
+filter: blur(120px);
+bottom: -200px;
+right: -200px;
+animation: float2 10s ease-in-out infinite;
+}
+
+@keyframes float {
+0% { transform: translateY(0); }
+50% { transform: translateY(40px); }
+100% { transform: translateY(0); }
+}
+
+@keyframes float2 {
+0% { transform: translateY(0); }
+50% { transform: translateY(-40px); }
+100% { transform: translateY(0); }
+}
+
+.hero-content {
+max-width: 850px;
+animation: fadeIn 1.2s ease;
+z-index: 2;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 {
+font-size: 44px;
+margin-bottom: 15px;
+color: #ffffff;
+}
+
+.hero p {
+color: #94a3b8;
+margin-bottom: 25px;
+}
+
+/* =========================
+   BUTTONS (GOD MODE)
+========================= */
+
+.btn {
+padding: 12px 22px;
+border-radius: 12px;
+text-decoration: none;
+display: inline-block;
+transition: 0.3s;
+font-weight: 500;
+}
+
+.primary {
+background: #38bdf8;
+color: #0b0f1a;
+box-shadow: 0 0 18px rgba(56,189,248,0.35);
+}
+
+.primary:hover {
+transform: translateY(-3px) scale(1.03);
+box-shadow: 0 0 30px rgba(56,189,248,0.6);
+}
+
+.secondary {
+border: 1px solid #38bdf8;
+color: #38bdf8;
+}
+
+.secondary:hover {
+background: #38bdf8;
+color: #0b0f1a;
+transform: translateY(-3px);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+padding: 80px 20px;
+text-align: center;
+}
+
+.section h2 {
+font-size: 30px;
+margin-bottom: 35px;
+}
+
+/* =========================
+   GRID SYSTEM
+========================= */
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 22px;
+max-width: 1100px;
+margin: auto;
+}
+
+/* =========================
+   CARDS (PREMIUM CLEAN)
+========================= */
+
+.card {
+background: rgba(17,24,39,0.7);
+backdrop-filter: blur(10px);
+
+border: 1px solid rgba(56,189,248,0.12);
+border-radius: 16px;
+
+padding: 18px;
+transition: 0.35s;
+
+opacity: 0;
+transform: translateY(30px);
+animation: reveal 0.8s forwards;
+}
+
+.card:nth-child(1){animation-delay:0.1s;}
+.card:nth-child(2){animation-delay:0.2s;}
+.card:nth-child(3){animation-delay:0.3s;}
+
+@keyframes reveal {
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.card:hover {
+transform: translateY(-10px);
+border-color: rgba(56,189,248,0.4);
+box-shadow: 0 0 25px rgba(56,189,248,0.15);
+}
+
+.card img {
+width: 100%;
+height: 160px;
+object-fit: cover;
+border-radius: 12px;
+margin-bottom: 10px;
+}
+
+.card h3 {
+color: #e2e8f0;
+margin-bottom: 6px;
+}
+
+.card p {
+color: #94a3b8;
+font-size: 13px;
+margin-bottom: 10px;
+}
+
+/* =========================
+   CARD BUTTON
+========================= */
+
+.card button {
+width: 100%;
+padding: 10px;
+border-radius: 12px;
+border: none;
+background: #38bdf8;
+color: #0b0f1a;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.card button:hover {
+transform: scale(1.05);
+box-shadow: 0 0 25px rgba(56,189,248,0.5);
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+padding: 80px 20px;
+background: #050712;
+}
+
+.about p {
+max-width: 800px;
+margin: auto;
+color: #94a3b8;
+line-height: 1.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+background: #02040a;
+padding: 30px;
+text-align: center;
+border-top: 1px solid rgba(56,189,248,0.15);
+}
+
+footer h3 {
+color: #38bdf8;
+margin-bottom: 10px;
+}
+
+/* =========================
+   FINAL BOSS POLISH LAYER
+========================= */
+
+/* smooth page feel */
+body {
+scroll-behavior: smooth;
+}
+
+/* better card glow */
+.card:hover {
+box-shadow: 0 0 35px rgba(56,189,248,0.25);
+}
+
+/* smoother buttons */
+button {
+transition: 0.3s ease;
+}
+
+/* selection color */
+::selection {
+background: #38bdf8;
+color: #0b0f1a;
+}
+
+/* subtle page fade-in */
+body {
+animation: pageIn 0.6s ease;
+}
+
+@keyframes pageIn {
+from {opacity: 0;}
+to {opacity: 1;}
+}
+
+.card {
+transition: 0.25s ease;
+}
+
+.card:hover {
+transform: translateY(-8px);
+}
+
+/* smoother images */
+.card img {
+transition: 0.3s ease;
+}
+
+.card:hover img {
+transform: scale(1.03);
+}
+
+/* buttons feel cleaner */
+.card button {
+font-weight: 500;
+letter-spacing: 0.3px;
+}
+
+/* =========================
+   PRODUCT CARD IMAGE FIX
+========================= */
+
+.card {
+padding: 16px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+height: 100%;
+}
+
+/* FIXED IMAGE BOX */
+.card img {
+width: 100%;
+height: 180px;              /* consistent size */
+object-fit: cover;          /* prevents stretching */
+border-radius: 12px;
+margin-bottom: 12px;
+display: block;
+}
+
+/* clean spacing inside card */
+.card h3 {
+font-size: 16px;
+margin-bottom: 6px;
+}
+
+.card p {
+font-size: 13px;
+line-height: 1.4;
+color: #94a3b8;
+}
+
+/* button stays at bottom feel */
+.card button {
+margin-top: auto;
+}
+
+/* subtle card uniform look */
+.card {
+min-height: 340px;
+gap: 8px;
+}
+
+/* nicer hover balance */
+.card:hover {
+transform: translateY(-6px);
+}
+
+.stats {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 20px;
+flex-wrap: wrap;
+
+padding: 70px 20px;
+background: #0b1220;
+}
+
+.stat {
+min-width: 180px;
+text-align: center;
+
+padding: 22px;
+border-radius: 16px;
+
+background: rgba(17, 24, 39, 0.75);
+backdrop-filter: blur(10px);
+
+border: 1px solid rgba(56,189,248,0.15);
+
+transition: 0.3s;
+}
+
+.stat:hover {
+transform: translateY(-6px);
+box-shadow: 0 0 25px rgba(56,189,248,0.15);
+}
+
+.stat h2 {
+font-size: 30px;
+color: #38bdf8;
+}
+
+.stat p {
+color: #94a3b8;
+margin-top: 5px;
+}
+
+/* =========================
+   PRODUCTS SECTION POLISH
+========================= */
+
+.section {
+padding: 80px 20px;
+text-align: center;
+}
+
+.section h2 {
+font-size: 32px;
+color: #ffffff;
+margin-bottom: 8px;
+}
+
+.section p {
+color: #94a3b8;
+margin-bottom: 30px;
+}
+
+/* GRID CLEAN */
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+gap: 22px;
+max-width: 1100px;
+margin: auto;
+}
+
+/* PRODUCT CARD CLEAN */
+.card {
+background: rgba(17, 24, 39, 0.75);
+backdrop-filter: blur(10px);
+
+border: 1px solid rgba(56,189,248,0.12);
+border-radius: 16px;
+
+padding: 18px;
+
+text-align: left;
+
+transition: 0.3s;
+
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.card:hover {
+transform: translateY(-8px);
+box-shadow: 0 0 25px rgba(56,189,248,0.12);
+border-color: rgba(56,189,248,0.35);
+}
+
+/* IMAGE FIX */
+.card img {
+width: 100%;
+height: 170px;
+object-fit: cover;
+border-radius: 12px;
+}
+
+/* TEXT */
+.card h3 {
+font-size: 16px;
+color: #e2e8f0;
+}
+
+.card p {
+font-size: 13px;
+color: #94a3b8;
+line-height: 1.4;
+}
+
+/* BUTTON */
+.card button {
+padding: 10px;
+border-radius: 10px;
+border: none;
+
+background: #38bdf8;
+color: #0b0f1a;
+
+cursor: pointer;
+
+transition: 0.3s;
+
+margin-top: auto;
+}
+
+.card button:hover {
+transform: scale(1.04);
+box-shadow: 0 0 20px rgba(56,189,248,0.4);
+}
+
+.card img {
+width: 100%;
+height: 200px;          /* IMPORTANT: uniform height */
+object-fit: cover;      /* forces clean crop */
+object-position: center;
+
+border-radius: 12px;
+
+background: #0b1220;
+}
+
+.card {
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 10px;
+
+min-height: 360px;
+}
+
+.grid {
+align-items: stretch;
+}

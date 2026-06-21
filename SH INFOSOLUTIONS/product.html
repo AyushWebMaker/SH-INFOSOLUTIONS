@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Product Details</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.product-container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.product-container img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product-details {
+    flex: 1;
+    min-width: 250px;
+}
+
+.product-details h1 {
+    margin-bottom: 10px;
+}
+
+.price-box {
+    font-size: 18px;
+    margin: 10px 0;
+    color: green;
+    font-weight: bold;
+}
+
+.price-label {
+    color: #444;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="product"></div>
+
+<script src="cart.js"></script>
+
+<script>
+// GET PRODUCT FROM LOCALSTORAGE
+let product = JSON.parse(localStorage.getItem("selectedProduct"));
+
+if (!product) {
+    document.getElementById("product").innerHTML = `
+        <h2 style="text-align:center;">Product not found</h2>
+    `;
+} else {
+    document.getElementById("product").innerHTML = `
+        <div class="product-container">
+
+            <img src="${product.image}">
+
+            <div class="product-details">
+
+                <h1>${product.name}</h1>
+
+                <p class="price-label">Check The Latest Price</p>
+
+                <p class="price-box">Contact for Best Offer</p>
+
+                <p><b>Category:</b> ${product.category}</p>
+
+                <button onclick="addToCart('${product.name}', ${product.price}, '${product.image}')">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+    `;
+}
+</script>
+
+function learnMore(name, price, image, category) {
+    localStorage.setItem("selectedProduct", JSON.stringify({
+        name, price, image, category
+    }));
+
+    window.location.href = "product.html";
+}
+
+</body>
+</html>
